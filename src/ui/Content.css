@@ -1,0 +1,58 @@
+.content {
+  flex: 3;
+  padding: 3rem;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  > .wrapper {
+    display: flex;
+    flex-direction: row;
+    margin-top: 3rem;
+    gap: 4rem;
+  }
+
+  .request {
+    flex: 1;
+  }
+
+  .response {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+.color-informational-code {
+  color: var(--status-informational-color);
+}
+
+.color-success-code {
+  color: var(--status-success-color);
+}
+
+.color-redirect-code {
+  color: var(--status-redirect-color);
+}
+
+.color-client-error-code {
+  color: var(--status-client-error-color);
+}
+
+.color-server-error-code {
+  color: var(--status-server-error-color);
+}

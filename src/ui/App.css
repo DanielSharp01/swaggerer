@@ -1,0 +1,78 @@
+:root {
+  --primary-color: #54acf4;
+  --header-color: #333;
+  --bg-color: #222;
+  --text-color: #eee;
+  --get-color: #68a56a;
+  --post-color: #54acf4;
+  --put-color: #f7b34d;
+  --patch-color: #a254b0;
+  --delete-color: #f47c73;
+  --muted-color: #bbb;
+
+  --object-color: #54acf4;
+  --array-color: #f7b34d;
+  --string-color: #68a56a;
+  --number-color: #a254b0;
+  --boolean-color: #f47c73;
+
+  --status-informational-color: #54acf4;
+  --status-success-color: #68a56a;
+  --status-redirect-color: #f7b34d;
+  --status-client-error-color: #f47c73;
+  --status-server-error-color: #a254b0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  font-family: system-ui, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app > .wrapper {
+  display: flex;
+  flex: 1;
+}
+
+.chip {
+  padding: 0.25rem 0.75rem;
+  font-size: 14px;
+  border-radius: 2rem;
+  font-weight: 600;
+  min-width: 4.5rem;
+  font-size: 12px;
+  border: 2px solid currentColor;
+  text-align: center;
+}
+
+.color-get {
+  color: var(--get-color);
+}
+
+.color-post {
+  color: var(--post-color);
+}
+
+.color-put {
+  color: var(--put-color);
+}
+
+.color-patch {
+  color: var(--patch-color);
+}
+
+.color-delete {
+  color: var(--delete-color);
+}
+
+.muted {
+  color: var(--muted-color);
+}

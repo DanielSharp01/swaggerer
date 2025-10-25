@@ -1,0 +1,47 @@
+/* TODO: Separate scrollable sidebar and content */
+
+.sidebar {
+  flex: 1;
+  border-right: 2px solid var(--header-color);
+  display: flex;
+  padding: 1rem;
+  gap: 1rem;
+  flex-direction: column;
+
+  .group {
+    summary {
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      user-select: none;
+    }
+
+    ul {
+      border-left: 2px solid var(--header-color);
+    }
+  }
+
+  li:not(:last-child) .endpoint { 
+    border-bottom: 2px solid var(--header-color);
+  }
+
+  .endpoint {
+    padding: 1rem;
+
+    cursor: pointer;
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+
+    &:hover {
+      background-color: var(--header-color);
+      color: white;
+    }
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,33 @@
+.header {
+  background-color: var(--header-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem 1rem 2rem;
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .lock-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    cursor: pointer;
+  }
+
+  .lock-button {
+    padding: 0.5em;
+    transition: all 0.1s ease;
+
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+}

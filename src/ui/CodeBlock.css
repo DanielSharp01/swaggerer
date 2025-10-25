@@ -1,0 +1,36 @@
+/* Styles for the CodeBlock component */
+.codeblock-container {
+  position: relative;
+}
+
+.codeblock-copy-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.20);
+  color: #fff;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: transform 120ms ease;
+}
+
+.codeblock-copy-btn:hover {
+  transform: scale(1.1);
+}
+
+.codeblock-copy-btn:active {
+  transform: scale(1);
+}
+
+.codeblock-pre {
+  padding: 0.6rem;
+  overflow: auto;
+}
+
+.codeblock-copy-btn.copied {
+  background: rgba(0, 128, 0, 0.15);
+}
