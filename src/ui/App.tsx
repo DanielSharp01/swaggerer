@@ -4,7 +4,9 @@ import "./App.css";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import { Content } from "./Content";
+import { CommandPalette } from "./CommandPalette";
 import { OpenAPIV3_1 } from "openapi-types";
+import { AuthProvider } from "./AuthContext";
 
 // Declare global type for injected data
 declare global {
@@ -26,7 +28,7 @@ export default function App() {
   };
 
   const [hashParts, setHashParts] = useState<[string, string]>(() =>
-    parseHash(window.location.hash || "")
+    parseHash(window.location.hash || ""),
   );
 
   useEffect(() => {
@@ -38,33 +40,86 @@ export default function App() {
 
   const [method, path] = hashParts;
 
+  const HTTP_METHODS = [
+    "get",
+    "put",
+    "post",
+    "delete",
+    "options",
+    "head",
+    "patch",
+    "trace",
+  ];
+
   const endpoints = Object.entries(data?.paths || {}).flatMap(
-    ([path, methods]) => {
-      return (
-        Object.entries(methods || {}) as [string, OpenAPIV3_1.OperationObject][]
-      ).map(
-        ([method, item]) =>
-          ({
+    ([path, pathItem]) => {
+      const pathLevelParams = (pathItem?.parameters ??
+        []) as OpenAPIV3_1.ParameterObject[];
+      return HTTP_METHODS.flatMap((method) => {
+        const item = (pathItem as Record<string, unknown>)?.[method] as
+          | OpenAPIV3_1.OperationObject
+          | undefined;
+        if (!item) return [];
+        // Merge path-level params with operation-level params.
+        // Operation-level params win when name+in matches.
+        const opParams = (item.parameters ??
+          []) as OpenAPIV3_1.ParameterObject[];
+        const merged = [
+          ...pathLevelParams.filter(
+            (pp) =>
+              !opParams.some((op) => op.name === pp.name && op.in === pp.in),
+          ),
+          ...opParams,
+        ];
+        return [
+          {
             path,
             method,
             ...item,
-          } as Endpoint)
-      );
-    }
+            parameters: merged,
+          } as Endpoint,
+        ];
+      });
+    },
   );
 
   const selectedEndpoint =
     endpoints.find(
-      (ep) => ep.path === path && ep.method === method.toLowerCase()
+      (ep) => ep.path === path && ep.method === method.toLowerCase(),
     ) ?? endpoints[0];
 
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
+    const saved = localStorage.getItem("swaggerer:sidebarOpen");
+    return saved === null ? true : saved === "true";
+  });
+
+  const toggleSidebar = () =>
+    setSidebarOpen((v) => {
+      const next = !v;
+      localStorage.setItem("swaggerer:sidebarOpen", String(next));
+      return next;
+    });
+
   return (
-    <div className="app">
-      <Header {...data?.info} servers={data?.servers} />
-      <div className="wrapper">
-        <Sidebar endpoints={endpoints} />
-        <Content {...selectedEndpoint} />
+    <AuthProvider>
+      <div className="app">
+        <Header
+          {...data?.info}
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="wrapper">
+          {sidebarOpen && (
+            <Sidebar
+              endpoints={endpoints}
+              activeMethod={method}
+              activePath={path}
+            />
+          )}
+          <Content {...selectedEndpoint} />
+        </div>
+        <CommandPalette endpoints={endpoints} />
       </div>
-    </div>
+    </AuthProvider>
   );
 }

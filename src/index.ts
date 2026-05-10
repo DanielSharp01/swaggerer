@@ -1,2 +1,2 @@
 export { useSwaggerer } from "./middleware";
-export type { SwaggererData } from "./middleware";
+export type { SwaggererCustomization } from "./middleware";

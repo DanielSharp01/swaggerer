@@ -3,7 +3,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1rem 1rem 2rem;
+  padding: 1rem 1rem 1rem 1rem;
 
   .header-left, .header-right {
     display: flex;
@@ -16,18 +16,67 @@
     font-weight: 600;
   }
 
-  .lock-icon {
-    width: 1.5rem;
-    height: 1.5rem;
+  .sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--muted-color);
     cursor: pointer;
-  }
-
-  .lock-button {
-    padding: 0.5em;
-    transition: all 0.1s ease;
+    padding: 0.3rem;
+    border-radius: 0.35rem;
+    display: flex;
+    align-items: center;
 
     &:hover {
-      color: var(--primary-color);
+      color: var(--text-color);
+      background: rgba(255 255 255 / 0.08);
     }
+  }
+
+  /* Live toggle */
+  .live-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    width: 7.5rem;
+    border: 1px solid rgba(255 255 255 / 0.12);
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--muted-color);
+    background: rgba(255 255 255 / 0.06);
+
+    &:hover {
+      border-color: rgba(255 255 255 / 0.2);
+      background: rgba(255 255 255 / 0.1);
+    }
+
+    &.live {
+      color: var(--get-color);
+      border-color: var(--get-color);
+      background: rgba(104 165 106 / 0.1);
+
+      .live-toggle-dot {
+        background: var(--get-color);
+        box-shadow: 0 0 6px var(--get-color);
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+    }
+  }
+
+  .live-toggle-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--muted-color);
+    transition: background 0.15s ease;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
   }
 }

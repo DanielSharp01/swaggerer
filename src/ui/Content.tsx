@@ -3,28 +3,40 @@ import { Endpoint } from "./App";
 import "./Content.css";
 import { ParametersSchema } from "./ParametersSchema";
 import { Schema } from "./Schema";
+import {
+  Playground,
+  PlaygroundHandle,
+  PlaygroundResult,
+  PlaygroundResultView,
+} from "./Playground";
+import { useAuth } from "./AuthContext";
+import { useRef, useState } from "react";
 
 export function Content({
   summary,
   description,
   path,
+  method,
   responses,
   parameters,
   requestBody,
 }: Endpoint) {
-  // TODO: "Try it out" mode
+  const { playgroundMode } = useAuth();
+  const [result, setResult] = useState<PlaygroundResult | null>(null);
+  const [pgLoading, setPgLoading] = useState(false);
+  const playgroundRef = useRef<PlaygroundHandle>(null);
 
   // TODO: Reference object resolved for all schemas, request body and responses
 
   const queryParameters = parameters?.filter(
-    (param) => (param as OpenAPIV3_1.ParameterObject).in === "query"
+    (param) => (param as OpenAPIV3_1.ParameterObject).in === "query",
   );
   const pathParameters = parameters?.filter(
-    (param) => (param as OpenAPIV3_1.ParameterObject).in === "path"
+    (param) => (param as OpenAPIV3_1.ParameterObject).in === "path",
   );
 
   const headerParameters = parameters?.filter(
-    (param) => (param as OpenAPIV3_1.ParameterObject).in === "header"
+    (param) => (param as OpenAPIV3_1.ParameterObject).in === "header",
   );
 
   const hasAnyRequestParam =
@@ -35,55 +47,106 @@ export function Content({
 
   return (
     <div className="content">
-      <h1>{path}</h1>
-      <h2>{summary}</h2>
-      <p>{description}</p>
+      <div className="content-header">
+        <div className="content-title-row">
+          <div>
+            <h1>{path}</h1>
+            <h2>{summary}</h2>
+          </div>
+          {playgroundMode && (
+            <div className="content-header-actions">
+              <button
+                type="button"
+                className="btn-primary pg-run-btn"
+                onClick={() => playgroundRef.current?.run()}
+                disabled={pgLoading}
+              >
+                {pgLoading ? "Running\u2026" : "\u25b6 Run"}
+              </button>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => playgroundRef.current?.reset()}
+                disabled={pgLoading}
+              >
+                Reset
+              </button>
+            </div>
+          )}
+        </div>
+        <p>{description}</p>
+      </div>
       <div className="wrapper">
         <div className="request">
-          {!hasAnyRequestParam && (
-            <p className="muted">Request is unspecified</p>
-          )}
-          {queryParameters && queryParameters.length > 0 && (
-            <ParametersSchema
-              name="Query Parameters"
-              items={queryParameters as OpenAPIV3_1.ParameterObject[]}
+          {playgroundMode ? (
+            <Playground
+              ref={playgroundRef}
+              key={`${method}:${path}`}
+              method={method}
+              path={path}
+              parameters={parameters}
+              requestBody={requestBody}
+              onResult={setResult}
+              onLoadingChange={setPgLoading}
             />
-          )}
-          {pathParameters && pathParameters.length > 0 && (
-            <ParametersSchema
-              name="Path Parameters"
-              items={pathParameters as OpenAPIV3_1.ParameterObject[]}
-            />
-          )}
-          {headerParameters && headerParameters.length > 0 && (
-            <ParametersSchema
-              name="Header Parameters"
-              items={headerParameters as OpenAPIV3_1.ParameterObject[]}
-            />
-          )}
-          {requestBody && (
-            <ContentTypeSchema name="Body" object={requestBody} />
+          ) : (
+            <>
+              {!hasAnyRequestParam && (
+                <p className="muted">Request is unspecified</p>
+              )}
+              {queryParameters && queryParameters.length > 0 && (
+                <ParametersSchema
+                  name="Query Parameters"
+                  items={queryParameters as OpenAPIV3_1.ParameterObject[]}
+                />
+              )}
+              {pathParameters && pathParameters.length > 0 && (
+                <ParametersSchema
+                  name="Path Parameters"
+                  items={pathParameters as OpenAPIV3_1.ParameterObject[]}
+                />
+              )}
+              {headerParameters && headerParameters.length > 0 && (
+                <ParametersSchema
+                  name="Header Parameters"
+                  items={headerParameters as OpenAPIV3_1.ParameterObject[]}
+                />
+              )}
+              {requestBody && (
+                <ContentTypeSchema name="Body" object={requestBody} />
+              )}
+            </>
           )}
         </div>
         <div className="response">
-          {responses &&
-            Object.entries(responses).map(([statusCode, resp]) => (
-              <ContentTypeSchema
-                name={statusCodeName(statusCode)}
-                key={statusCode}
-                extraChips={[
-                  {
-                    className: `color-${statusCodeClass(statusCode)}`,
-                    label: statusCode,
-                  },
-                ]}
-                object={resp}
-              />
-            ))}
-          {!responses ||
-            (Object.keys(responses).length === 0 && (
-              <p className="muted">Response is unspecified</p>
-            ))}
+          {playgroundMode ? (
+            result ? (
+              <PlaygroundResultView result={result} />
+            ) : (
+              <p className="muted">Run a request to see the response.</p>
+            )
+          ) : (
+            <>
+              {responses &&
+                Object.entries(responses).map(([statusCode, resp]) => (
+                  <ContentTypeSchema
+                    name={statusCodeName(statusCode)}
+                    key={statusCode}
+                    extraChips={[
+                      {
+                        className: `color-${statusCodeClass(statusCode)}`,
+                        label: statusCode,
+                      },
+                    ]}
+                    object={resp}
+                  />
+                ))}
+              {!responses ||
+                (Object.keys(responses).length === 0 && (
+                  <p className="muted">Response is unspecified</p>
+                ))}
+            </>
+          )}
         </div>
       </div>
     </div>

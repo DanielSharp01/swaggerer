@@ -6,46 +6,116 @@ const app = express();
 app.use(
   "/api/docs",
   useSwaggerer({
-    title: "My API Documentation",
-    description: "A simple API for managing users and posts",
-    version: "1.0.0",
-    endpoints: [
-      {
-        method: "GET",
-        path: "/api/users",
-        description: "Get all users",
-        responses: {
-          200: "Array of user objects",
-        },
-      },
-      {
-        method: "POST",
-        path: "/api/users",
-        description: "Create a new user",
-        body: {
-          name: "string",
-          email: "string",
-        },
-        responses: {
-          201: "Created user object",
-        },
-      },
-      {
-        method: "GET",
-        path: "/api/posts",
-        description: "Get all posts",
-        responses: {
-          200: "Array of post objects",
-        },
-      },
-    ],
+    openapi: "3.1.0",
+    info: {
+      title: "My API Documentation",
+      description: "A simple API for managing users and posts",
+      version: "1.0.0",
+    },
     servers: [
       {
         url: "http://localhost:3000",
         description: "Development server",
       },
     ],
-  })
+    paths: {
+      "/api/users": {
+        get: {
+          summary: "Get all users",
+          operationId: "getUsers",
+          tags: ["Users"],
+          responses: {
+            "200": {
+              description: "Array of user objects",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "array",
+                    items: {
+                      type: "object",
+                      properties: {
+                        id: { type: "integer" },
+                        name: { type: "string" },
+                        email: { type: "string", format: "email" },
+                      },
+                      required: ["id", "name", "email"],
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        post: {
+          summary: "Create a new user",
+          operationId: "createUser",
+          tags: ["Users"],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    name: { type: "string" },
+                    email: { type: "string", format: "email" },
+                  },
+                  required: ["name", "email"],
+                },
+              },
+            },
+          },
+          responses: {
+            "201": {
+              description: "Created user object",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      id: { type: "integer" },
+                      name: { type: "string" },
+                      email: { type: "string", format: "email" },
+                      created: { type: "string", format: "date-time" },
+                    },
+                    required: ["id", "name", "email", "created"],
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      "/api/posts": {
+        get: {
+          summary: "Get all posts",
+          operationId: "getPosts",
+          tags: ["Posts"],
+          responses: {
+            "200": {
+              description: "Array of post objects",
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "array",
+                    items: {
+                      type: "object",
+                      properties: {
+                        id: { type: "integer" },
+                        title: { type: "string" },
+                        content: { type: "string" },
+                      },
+                      required: ["id", "title", "content"],
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  }),
 );
 
 // Sample API routes

@@ -15,7 +15,7 @@ export interface SwaggererCustomization {
 
 export function useSwaggerer(
   data: OpenAPIV3_1.Document,
-  customization?: SwaggererCustomization
+  customization?: SwaggererCustomization,
 ) {
   const uiPath = resolveUIPath();
   const staticMiddleware = expressStatic(uiPath);
@@ -26,14 +26,16 @@ export function useSwaggerer(
         const htmlPath = path.join(uiPath, "index.html");
         let html = fs.readFileSync(htmlPath, "utf-8");
 
+        const baseHref = req.baseUrl ? `${req.baseUrl}/` : "/";
+        const baseTag = `<base href="${baseHref}">`;
         const dataScript = `<script>window.__SWAGGERER_DATA__ = ${JSON.stringify(
-          data || {}
+          data || {},
         )};</script>`;
         html = html.replace(
           "</head>",
-          `${dataScript}<style type="text/css">${
+          `${baseTag}${dataScript}<style type="text/css">${
             customization?.css ?? ""
-          }</style></head>`
+          }</style></head>`,
         );
 
         res.setHeader("Content-Type", "text/html");

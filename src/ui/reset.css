@@ -16,6 +16,26 @@ Foundation inspired by Tailwind CSS Preflight. (https://tailwindcss.com/docs/pre
   /* 2 */
   border-style: solid;
   /* 2 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255 255 255 / 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255 255 255 / 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255 255 255 / 0.35);
 }
 
 /*

@@ -1,4 +1,26 @@
-/* TODO: Separate scrollable sidebar and content */
+.sidebar-search {
+  flex-shrink: 0;
+  padding-bottom: 0.25rem;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  background: rgba(255 255 255 / 0.06);
+  border: 1px solid rgba(255 255 255 / 0.12);
+  border-radius: 0.4rem;
+  color: var(--text-color);
+  font-size: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  outline: none;
+
+  &::placeholder {
+    color: var(--muted-color);
+  }
+
+  &:focus {
+    border-color: var(--primary-color);
+  }
+}
 
 .sidebar {
   flex: 1;
@@ -7,6 +29,9 @@
   padding: 1rem;
   gap: 1rem;
   flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+  height: 100%;
 
   .group {
     summary {
@@ -28,15 +53,25 @@
 
   .endpoint {
     padding: 1rem;
-
     cursor: pointer;
     align-items: center;
     display: flex;
     gap: 1rem;
+    text-decoration: none;
+    color: inherit;
 
     &:hover {
       background-color: var(--header-color);
       color: white;
+    }
+
+    &.active {
+      background-color: rgba(84 172 244 / 0.12);
+      color: var(--primary-color);
+
+      .chip {
+        border-color: currentColor;
+      }
     }
   }
 
